@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -240,9 +239,7 @@
   const exchange = document.getElementById("exchange");
   const mensagemMercado = document.getElementById("mensagem-mercado");
   let cotacoesBanco = {};
-  let assets = [...knownAssets];
-
-  function dinheiro(valor, moeda) {
+  let assets = [...knownAssets];  function dinheiro(valor, moeda) {
     const numero = Number(valor);
     if (valor === null || valor === undefined || valor === "" || !Number.isFinite(numero)) return "—";
     return numero.toLocaleString("pt-BR", {
@@ -279,7 +276,6 @@
         cotacoesBanco[simbolo] = {...item,symbol:simbolo};
       });
 
-      // Combina a lista conhecida com TODOS os símbolos que existirem no banco.
       const mapa = new Map();
       knownAssets.forEach(item => mapa.set(item.symbol,item));
 
@@ -386,8 +382,10 @@
   document.querySelectorAll(".tab").forEach(tab => {
     tab.addEventListener("click",() => showPage(tab.dataset.page));
   });
+
   search.addEventListener("input",renderAssets);
   exchange.addEventListener("change",renderAssets);
+
   document.getElementById("btn-atualizar-mercado")
     .addEventListener("click",carregarCotacoesBanco);
 
@@ -444,6 +442,7 @@
       mensagemConta.textContent = "Preencha o e-mail e a senha.";
       return;
     }
+
     if (senha.length < 6) {
       mensagemConta.textContent = "A senha precisa ter pelo menos 6 caracteres.";
       return;
@@ -451,6 +450,7 @@
 
     mensagemConta.textContent = "Criando sua conta...";
     const {error} = await supabaseClient.auth.signUp({email,password:senha});
+
     mensagemConta.textContent = error
       ? "Erro no cadastro: " + error.message
       : "Cadastro enviado! Se a confirmação por e-mail estiver ativada, confira sua caixa de entrada.";
@@ -531,6 +531,7 @@
         mensagem.textContent = "Preencha todos os campos com valores válidos.";
         return;
       }
+
       if (fim < inicio) {
         mensagem.textContent = "A data final deve ser igual ou posterior à inicial.";
         return;
@@ -541,26 +542,32 @@
 
       try {
         const {data,error} = await supabaseClient.rpc("criar_rodada_mensal",{
-          p_nome:nome,p_inicio:inicio,p_fim:fim,p_orcamento:orcamento
+          p_nome:nome,
+          p_inicio:inicio,
+          p_fim:fim,
+          p_orcamento:orcamento
         });
+
         if (error) throw error;
+
         mensagem.textContent = "Rascunho criado com sucesso. Identificador: " + data;
         await carregarRodadasAdmin();
+
       } catch (erro) {
         mensagem.textContent = "Não foi possível criar: " + erro.message;
       } finally {
         botao.disabled = false;
       }
-    });
-
-  async function carregarRodadasAdmin() {
+    });  async function carregarRodadasAdmin() {
     const lista = document.getElementById("admin-lista-rodadas");
+
     const {data,error} = await supabaseClient
       .from("monthly_rounds")
       .select("id,name,start_date,end_date,starting_budget,status,created_at")
       .order("created_at",{ascending:false});
 
     lista.replaceChildren();
+
     const titulo = document.createElement("h3");
     titulo.textContent = "Rodadas do Clube";
     lista.appendChild(titulo);
@@ -596,23 +603,29 @@
       const status = document.createElement("p");
       status.textContent = "Status: " + rodada.status;
 
+      // BOTÃO DE RANKING
       const botaoRanking = document.createElement("button");
       botaoRanking.className = "secondary";
       botaoRanking.textContent = "Ver ranking";
 
       botaoRanking.addEventListener("click",async function() {
         botaoRanking.disabled = true;
+
         try {
-          const {data:ranking,error:erroRanking} = await supabaseClient.rpc("ranking_rodada",{
-            p_rodada_id:rodada.id
-          });
+          const {data:ranking,error:erroRanking} = await supabaseClient.rpc(
+            "ranking_rodada",
+            {p_rodada_id:rodada.id}
+          );
+
           if (erroRanking) throw erroRanking;
 
           let resultado = cartao.querySelector(".resultado-ranking");
+
           if (!resultado) {
             resultado = document.createElement("pre");
             resultado.className = "resultado-ranking";
-            resultado.style.cssText = "white-space:pre-wrap;overflow-wrap:anywhere;color:white;margin-top:12px;";
+            resultado.style.cssText =
+              "white-space:pre-wrap;overflow-wrap:anywhere;color:white;margin-top:12px;";
             cartao.appendChild(resultado);
           }
 
@@ -625,6 +638,7 @@
                 "\nRentabilidade: " +
                 Number(p.rentabilidade_percentual).toLocaleString("pt-BR") + "%"
               ).join("\n\n");
+
         } catch (erro) {
           alert("Não foi possível carregar o ranking: " + erro.message);
         } finally {
@@ -632,21 +646,90 @@
         }
       });
 
-      const botaoAtivar = document.createElement("button");
-      botaoAtivar.className = "secondary";
-      botaoAtivar.style.marginLeft = "8px";
-      botaoAtivar.textContent = "Ativar rodada";
-      botaoAtivar.addEventListener("click",() => {
-        alert("A ativação permanece bloqueada enquanto terminamos os testes de segurança. Nenhuma rodada foi iniciada.");
-      });
+      // BOTÃO DE INICIAR RODADA
+      if (rodada.status === "draft") {
+        const botaoAtivar = document.createElement("button");
+        botaoAtivar.className = "primary";
+        botaoAtivar.style.marginLeft = "8px";
+        botaoAtivar.textContent = "Iniciar rodada";
 
-      cartao.append(nome,orcamento,datas,status,botaoRanking,botaoAtivar);
+        botaoAtivar.addEventListener("click", async () => {
+          const confirmado = confirm(
+            "Deseja iniciar esta rodada? Os preços atuais serão registrados como preços iniciais."
+          );
+
+          if (!confirmado) return;
+
+          botaoAtivar.disabled = true;
+          botaoAtivar.textContent = "Iniciando...";
+
+          try {
+            const {data,error} = await supabaseClient.rpc(
+              "ativar_rodada_mensal",
+              {p_rodada_id:rodada.id}
+            );
+
+            if (error) throw error;
+
+            alert(data || "Rodada iniciada com sucesso!");
+            await carregarRodadasAdmin();
+
+          } catch (erro) {
+            alert("Erro ao iniciar rodada: " + erro.message);
+            botaoAtivar.disabled = false;
+            botaoAtivar.textContent = "Iniciar rodada";
+          }
+        });
+
+        cartao.appendChild(botaoAtivar);
+      }
+
+      // BOTÃO DE ENCERRAR RODADA
+      if (rodada.status === "active") {
+        const botaoEncerrar = document.createElement("button");
+        botaoEncerrar.className = "secondary";
+        botaoEncerrar.style.marginLeft = "8px";
+        botaoEncerrar.textContent = "Encerrar rodada";
+
+        botaoEncerrar.addEventListener("click", async () => {
+          const confirmado = confirm(
+            "Tem certeza que deseja encerrar esta rodada?"
+          );
+
+          if (!confirmado) return;
+
+          botaoEncerrar.disabled = true;
+          botaoEncerrar.textContent = "Encerrando...";
+
+          try {
+            const {data,error} = await supabaseClient.rpc(
+              "encerrar_rodada_mensal",
+              {p_rodada_id:rodada.id}
+            );
+
+            if (error) throw error;
+
+            alert(data || "Rodada encerrada com sucesso!");
+            await carregarRodadasAdmin();
+
+          } catch (erro) {
+            alert("Erro ao encerrar rodada: " + erro.message);
+            botaoEncerrar.disabled = false;
+            botaoEncerrar.textContent = "Encerrar rodada";
+          }
+        });
+
+        cartao.appendChild(botaoEncerrar);
+      }
+
+      cartao.append(nome,orcamento,datas,status,botaoRanking);
       lista.appendChild(cartao);
     });
   }
 
   async function iniciarSite() {
     const {data,error} = await supabaseClient.auth.getSession();
+
     if (error) console.error("Erro ao consultar sessão:",error);
 
     const conectado = Boolean(data?.session);
@@ -664,7 +747,8 @@
   iniciarSite();
 
   // Recarrega os dados do banco a cada minuto.
-  // Isso não solicita novas cotações à API; o cron atualiza os preços no servidor.
+  // Isso não solicita novas cotações à API;
+  // o cron atualiza os preços no servidor.
   setInterval(carregarCotacoesBanco,60000);
 </script>
 </body>
