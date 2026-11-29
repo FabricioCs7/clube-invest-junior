@@ -6,749 +6,146 @@
   <meta name="theme-color" content="#07111f">
   <title>Clube Invest Júnior</title>
   <style>
-    :root {
-      --bg:#07111f; --panel:#101e30; --panel2:#15263a;
-      --green:#38d996; --text:#f3f7fc; --muted:#9aabc0;
-      --border:#25374c;
-    }
-    * { box-sizing:border-box; }
-    body {
-      margin:0; background:var(--bg); color:var(--text);
-      font-family:Arial,sans-serif;
-    }
-    button,input,select { font:inherit; }
-    button { cursor:pointer; }
-    header {
-      padding:18px 5%; border-bottom:1px solid var(--border);
-      display:flex; align-items:center; justify-content:space-between;
-      gap:15px; flex-wrap:wrap;
-    }
-    .brand { display:flex; align-items:center; gap:10px; font-weight:800; font-size:19px; }
-    .logo { background:var(--green); color:#07111f; padding:10px; border-radius:12px; }
-    .brand span:last-child { color:var(--green); }
-    .status { color:#ffd479; font-size:12px; background:#332b1b; border-radius:20px; padding:8px 12px; }
-    main { width:92%; max-width:1150px; margin:28px auto; }
-    .welcome { margin-bottom:24px; }
-    h1 { font-size:clamp(25px,5vw,36px); margin:0 0 8px; }
-    h2 { font-size:19px; margin:0 0 16px; }
-    p { color:var(--muted); line-height:1.6; }
-    .green { color:var(--green); }
-    .grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin:22px 0; }
-    .card,.section {
-      background:var(--panel); border:1px solid var(--border);
-      border-radius:16px; padding:20px; min-width:0;
-    }
-    .label { color:var(--muted); font-size:13px; }
-    .value { font-size:clamp(20px,4vw,29px); font-weight:800; margin-top:12px; }
-    .small { font-size:12px; color:var(--muted); margin-top:9px; }
-    .tabs { display:flex; gap:8px; overflow-x:auto; margin:24px 0 18px; padding-bottom:5px; }
-    .tab { border:1px solid var(--border); background:var(--panel); color:var(--muted); border-radius:10px; padding:12px 16px; white-space:nowrap; }
-    .tab.active { background:var(--green); color:#07111f; border-color:var(--green); font-weight:bold; }
-    .toolbar { display:flex; gap:10px; margin-bottom:15px; flex-wrap:wrap; }
-    input,select { background:#091625; color:var(--text); border:1px solid var(--border); padding:12px; border-radius:10px; min-width:0; }
-    input { flex:1; width:150px; }
-    .table-wrap { overflow-x:auto; }
-    table { width:100%; border-collapse:collapse; text-align:left; min-width:440px; }
-    th,td { padding:14px 10px; border-bottom:1px solid var(--border); font-size:13px; }
-    th { color:var(--muted); font-weight:normal; }
-    .symbol { font-weight:bold; }
-    .company { color:var(--muted); font-size:11px; margin-top:5px; }
-    .notice { padding:13px; border-radius:10px; background:#292719; border:1px solid #51452a; color:#f5dba1; font-size:12px; line-height:1.6; margin-bottom:18px; }
-    .primary,.secondary { border-radius:9px; padding:12px 16px; font-weight:bold; }
-    .primary { border:0; background:var(--green); color:#07111f; }
-    .secondary { border:1px solid var(--border); background:var(--panel2); color:var(--text); }
-    button:disabled { opacity:.55; cursor:wait; }
-    .empty { text-align:center; padding:30px 10px; color:var(--muted); }
-    .hidden { display:none !important; }
-    footer { border-top:1px solid var(--border); padding:25px 5%; text-align:center; color:var(--muted); font-size:12px; line-height:1.8; }
-    .account-box,.admin-box { max-width:600px; margin:24px auto; padding:20px; background:var(--panel); border:1px solid var(--border); border-radius:14px; }
-    .account-box input,.admin-box input { display:block; width:100%; margin:8px 0 14px; }
-    .account-box button,.admin-box > button { margin:5px 0; }
-    .round-card { margin:12px 0; padding:14px; background:#0f172a; border-radius:10px; overflow-wrap:anywhere; }
-    @media(max-width:650px) {
-      .grid { grid-template-columns:1fr; }
-      .card { padding:17px; }
-      header { padding:15px 4%; }
-      main { width:94%; margin-top:22px; }
-      .section { padding:14px; }
-    }
+    :root { --bg:#07111f;--panel:#101e30;--panel2:#15263a;--green:#38d996;--text:#f3f7fc;--muted:#9aabc0;--border:#25374c; }
+    *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+    button,input,select{font:inherit} button{cursor:pointer}
+    header{padding:18px 5%;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px}.logo{background:var(--green);color:#07111f;padding:10px;border-radius:12px}.brand span:last-child{color:var(--green)}
+    .status{color:#ffd479;font-size:12px;background:#332b1b;border-radius:20px;padding:8px 12px}
+    main{width:92%;max-width:1150px;margin:28px auto}.welcome{margin-bottom:24px}h1{font-size:clamp(25px,5vw,36px);margin:0 0 8px}h2{font-size:19px;margin:0 0 16px}p{color:var(--muted);line-height:1.6}.green{color:var(--green)}
+    .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:22px 0}.card,.section{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:20px;min-width:0}
+    .label{color:var(--muted);font-size:13px}.value{font-size:clamp(20px,4vw,29px);font-weight:800;margin-top:12px}.small{font-size:12px;color:var(--muted);margin-top:9px}
+    .tabs{display:flex;gap:8px;overflow-x:auto;margin:24px 0 18px;padding-bottom:5px}.tab{border:1px solid var(--border);background:var(--panel);color:var(--muted);border-radius:10px;padding:12px 16px;white-space:nowrap}.tab.active{background:var(--green);color:#07111f;border-color:var(--green);font-weight:bold}
+    .toolbar{display:flex;gap:10px;margin-bottom:15px;flex-wrap:wrap}input,select{background:#091625;color:var(--text);border:1px solid var(--border);padding:12px;border-radius:10px;min-width:0}input{flex:1;width:150px}
+    .table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;text-align:left;min-width:540px}th,td{padding:14px 10px;border-bottom:1px solid var(--border);font-size:13px}th{color:var(--muted);font-weight:normal}.symbol{font-weight:bold}.company{color:var(--muted);font-size:11px;margin-top:5px}
+    .notice{padding:13px;border-radius:10px;background:#292719;border:1px solid #51452a;color:#f5dba1;font-size:12px;line-height:1.6;margin-bottom:18px}
+    .primary,.secondary,.trade-button{border-radius:9px;padding:10px 13px;font-weight:bold}.primary,.trade-button.buy{border:0;background:var(--green);color:#07111f}.secondary,.trade-button.sell{border:1px solid var(--border);background:var(--panel2);color:var(--text)}
+    .trade-button{padding:8px 10px;font-size:12px;margin:2px}.trade-button:disabled,button:disabled{opacity:.55;cursor:wait}
+    .empty{text-align:center;padding:30px 10px;color:var(--muted)}.hidden{display:none!important}footer{border-top:1px solid var(--border);padding:25px 5%;text-align:center;color:var(--muted);font-size:12px;line-height:1.8}
+    .account-box,.admin-box{max-width:600px;margin:24px auto;padding:20px;background:var(--panel);border:1px solid var(--border);border-radius:14px}.account-box input,.admin-box input{display:block;width:100%;margin:8px 0 14px}.account-box button,.admin-box>button{margin:5px 0}.round-card{margin:12px 0;padding:14px;background:#0f172a;border-radius:10px;overflow-wrap:anywhere}
+    .portfolio-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}.portfolio-summary .card{padding:14px}.position-profit{color:var(--green)}.position-loss{color:#ff8585}
+    @media(max-width:650px){.grid,.portfolio-summary{grid-template-columns:1fr}.card{padding:17px}header{padding:15px 4%}main{width:94%;margin-top:22px}.section{padding:14px}}
   </style>
 </head>
 <body>
 <header>
-  <div class="brand">
-    <span class="logo">CI</span>
-    <span>Clube Invest <span>Júnior</span></span>
-  </div>
+  <div class="brand"><span class="logo">CI</span><span>Clube Invest <span>Júnior</span></span></div>
   <div class="status">SIMULADOR EDUCATIVO</div>
 </header>
-
 <main>
-  <div class="welcome">
-    <h1>Aprenda a investir. <span class="green">Compita.</span></h1>
-    <p>Um clube de educação financeira para aprender sobre o mercado de ações com dinheiro virtual.</p>
-  </div>
-
+  <div class="welcome"><h1>Aprenda a investir. <span class="green">Compita.</span></h1><p>Um clube de educação financeira para aprender sobre o mercado de ações com dinheiro virtual.</p></div>
   <div class="grid">
-    <div class="card">
-      <div class="label">Saldo virtual</div>
-      <div class="value" id="saldo-resumo">Consulte sua conta</div>
-      <div class="small">Saldo do seu perfil. O saldo da rodada pode ser diferente.</div>
-    </div>
-    <div class="card">
-      <div class="label">Patrimônio total</div>
-      <div class="value">—</div>
-      <div class="small">Cálculo da carteira ainda não conectado.</div>
-    </div>
-    <div class="card">
-      <div class="label">Resultado do mês</div>
-      <div class="value">—</div>
-      <div class="small">Cálculo da rodada ainda não conectado.</div>
-    </div>
+    <div class="card"><div class="label">Saldo virtual da rodada</div><div class="value" id="saldo-resumo">Consulte sua conta</div><div class="small" id="saldo-detalhe">Entre na conta e participe da rodada ativa.</div></div>
+    <div class="card"><div class="label">Patrimônio total da rodada</div><div class="value" id="patrimonio-resumo">—</div><div class="small">Saldo disponível + valor estimado dos ativos.</div></div>
+    <div class="card"><div class="label">Resultado da rodada</div><div class="value" id="resultado-resumo">—</div><div class="small">Patrimônio menos orçamento inicial.</div></div>
   </div>
-
   <div class="tabs">
-    <button class="tab active" data-page="market">Mercado</button>
-    <button class="tab" data-page="portfolio">Minha carteira</button>
-    <button class="tab" data-page="ranking">Ranking</button>
-    <button class="tab" data-page="account">Minha conta</button>
+    <button class="tab active" data-page="market">Mercado</button><button class="tab" data-page="portfolio">Minha carteira</button><button class="tab" data-page="ranking">Ranking</button><button class="tab" data-page="account">Minha conta</button>
   </div>
-
   <section id="market" class="section">
-    <h2>Mercado de ações</h2>
-    <p>Pesquise ativos pelo código ou nome. Os preços exibidos vêm do banco de dados.</p>
-    <div class="notice">
-      Simulador educativo: os preços podem ter atraso e não representam necessariamente cotações em tempo real. Valores ausentes não serão substituídos por preços inventados.
-    </div>
-    <div class="toolbar">
-      <input id="search" type="search" placeholder="Buscar código ou empresa...">
-      <select id="exchange">
-        <option value="all">Todas as bolsas</option>
-        <option value="BR">Brasil · B3</option>
-        <option value="US">Estados Unidos</option>
-      </select>
-      <button id="btn-atualizar-mercado" class="primary" type="button">Atualizar lista</button>
-    </div>
+    <h2>Mercado de ações</h2><p>Pesquise ativos pelo código ou nome. Os preços exibidos vêm do banco de dados.</p>
+    <div class="notice">Simulador educativo: os preços podem ter atraso e não representam necessariamente cotações em tempo real. Operações disponíveis inicialmente somente para ativos da B3, em reais (BRL). Ativos dos EUA ainda não estão habilitados para negociação.</div>
+    <div class="toolbar"><input id="search" type="search" placeholder="Buscar código ou empresa..."><select id="exchange"><option value="all">Todas as bolsas</option><option value="BR">Brasil · B3</option><option value="US">Estados Unidos</option></select><button id="btn-atualizar-mercado" class="primary" type="button">Atualizar lista</button></div>
     <div id="mensagem-mercado" class="small" role="status">Carregando ativos...</div>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Ativo</th><th>Mercado</th><th>Cotação</th><th>Atualização</th></tr></thead>
-        <tbody id="assets"></tbody>
-      </table>
-    </div>
-    <div id="assetCount" class="small"></div>
+    <div class="table-wrap"><table><thead><tr><th>Ativo</th><th>Mercado</th><th>Cotação</th><th>Atualização</th><th>Operações</th></tr></thead><tbody id="assets"></tbody></table></div><div id="assetCount" class="small"></div>
   </section>
-
   <section id="portfolio" class="section hidden">
-    <h2>Minha carteira</h2>
-    <div class="empty">
-      <p>A conexão da carteira e das operações virtuais será concluída numa próxima etapa.</p>
-      <button class="primary" onclick="showPage('market')">Explorar ativos</button>
-    </div>
+    <h2>Minha carteira</h2><div id="portfolio-message" class="notice">Entre na conta e participe de uma rodada ativa para consultar sua carteira.</div>
+    <div class="portfolio-summary"><div class="card"><div class="label">Saldo disponível</div><div class="value" id="portfolio-cash">—</div></div><div class="card"><div class="label">Valor dos ativos</div><div class="value" id="portfolio-assets-value">—</div></div><div class="card"><div class="label">Patrimônio total</div><div class="value" id="portfolio-total">—</div></div></div>
+    <div class="table-wrap"><table><thead><tr><th>Ativo</th><th>Quantidade</th><th>Preço médio de compra</th><th>Preço atual</th><th>Valor atual</th><th>Resultado estimado</th></tr></thead><tbody id="portfolio-positions"></tbody></table></div>
+    <div id="portfolio-empty" class="empty hidden">Você ainda não possui ativos nesta rodada. Vá ao Mercado para fazer uma compra simulada.</div>
   </section>
-
-  <section id="ranking" class="section hidden">
-    <h2>Ranking do clube</h2>
-    <p>O ranking público ainda precisa ser conectado à rodada ativa.</p>
-  </section>
-
+  <section id="ranking" class="section hidden"><h2>Ranking do clube</h2><p>O ranking público ainda precisa ser conectado à rodada ativa.</p></section>
   <section id="account" class="section hidden">
-    <h2>Minha conta</h2>
-    <div class="account-box">
-      <label for="email-clube">E-mail</label>
-      <input id="email-clube" type="email" autocomplete="email" placeholder="Seu e-mail">
-      <label for="senha-clube">Senha</label>
-      <input id="senha-clube" type="password" autocomplete="current-password" placeholder="Sua senha">
-      <button id="btn-cadastro-clube" class="primary" type="button">Criar conta</button>
-      <button id="btn-login-clube" class="secondary" type="button">Entrar na minha conta</button>
-      <button id="btn-sair-clube" class="secondary" type="button" hidden>Sair da conta</button>
-      <p id="mensagem-clube" role="status"></p>
-      <div id="saldo-real-clube"></div>
-    </div>
+    <h2>Minha conta</h2><div class="account-box"><label for="email-clube">E-mail</label><input id="email-clube" type="email" autocomplete="email" placeholder="Seu e-mail"><label for="senha-clube">Senha</label><input id="senha-clube" type="password" autocomplete="current-password" placeholder="Sua senha"><button id="btn-cadastro-clube" class="primary" type="button">Criar conta</button><button id="btn-login-clube" class="secondary" type="button">Entrar na minha conta</button><button id="btn-sair-clube" class="secondary" type="button" hidden>Sair da conta</button><p id="mensagem-clube" role="status"></p><div id="saldo-real-clube"></div></div>
   </section>
-
   <section id="painel-admin-clube" class="admin-box hidden">
-    <h2>Painel do administrador</h2>
-    <p>Configure o orçamento virtual de cada rodada mensal.</p>
-    <label for="admin-nome-rodada">Nome da rodada</label>
-    <input id="admin-nome-rodada" type="text" placeholder="Ex.: Rodada de novembro">
-    <label for="admin-inicio-rodada">Data de início</label>
-    <input id="admin-inicio-rodada" type="date">
-    <label for="admin-fim-rodada">Data de encerramento</label>
-    <input id="admin-fim-rodada" type="date">
-    <label for="admin-orcamento-rodada">Orçamento virtual por participante (R$)</label>
-    <input id="admin-orcamento-rodada" type="number" min="0.01" step="0.01" placeholder="Ex.: 500">
-    <button id="admin-criar-rodada" class="primary" type="button">Criar rodada em rascunho</button>
-    <p id="admin-mensagem-rodada" role="status"></p>
-    <div id="admin-lista-rodadas"></div>
+    <h2>Painel do administrador</h2><p>Configure o orçamento virtual de cada rodada mensal.</p>
+    <label for="admin-nome-rodada">Nome da rodada</label><input id="admin-nome-rodada" type="text" placeholder="Ex.: Rodada de novembro">
+    <label for="admin-inicio-rodada">Data de início</label><input id="admin-inicio-rodada" type="date">
+    <label for="admin-fim-rodada">Data de encerramento</label><input id="admin-fim-rodada" type="date">
+    <label for="admin-orcamento-rodada">Orçamento virtual por participante (R$)</label><input id="admin-orcamento-rodada" type="number" min="0.01" step="0.01" placeholder="Ex.: 500">
+    <button id="admin-criar-rodada" class="primary" type="button">Criar rodada em rascunho</button><p id="admin-mensagem-rodada" role="status"></p><div id="admin-lista-rodadas"></div>
   </section>
 </main>
-
-<footer>
-  Clube Invest Júnior · Educação financeira para jovens<br>
-  Simulação educativa. Nenhuma compra ou venda real de ativos é realizada.
-</footer>
-
+<footer>Clube Invest Júnior · Educação financeira para jovens<br>Simulação educativa. Nenhuma compra ou venda real de ativos é realizada.</footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-  // Use apenas a chave PUBLICÁVEL do Supabase neste arquivo.
-  // Nunca coloque chaves secretas ou service_role no site.
-  const SUPABASE_URL = 'https://fpbnbmieqwjxozhhndvv.supabase.co';
-  const SUPABASE_KEY = 'sb_publishable_zBfaTBnIiodCGT8bZA2jNA_m4Ko317t';
-
-  const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
-  const knownAssets = [
-    {symbol:"PETR4",name:"Petrobras PN",market:"BR"},
-    {symbol:"PETR3",name:"Petrobras ON",market:"BR"},
-    {symbol:"VALE3",name:"Vale",market:"BR"},
-    {symbol:"ITUB4",name:"Itaú Unibanco",market:"BR"},
-    {symbol:"ITSA4",name:"Itaúsa",market:"BR"},
-    {symbol:"BBDC4",name:"Bradesco",market:"BR"},
-    {symbol:"BBAS3",name:"Banco do Brasil",market:"BR"},
-    {symbol:"WEGE3",name:"WEG",market:"BR"},
-    {symbol:"ABEV3",name:"Ambev",market:"BR"},
-    {symbol:"B3SA3",name:"B3",market:"BR"},
-    {symbol:"BPAC11",name:"BTG Pactual",market:"BR"},
-    {symbol:"RENT3",name:"Localiza",market:"BR"},
-    {symbol:"SUZB3",name:"Suzano",market:"BR"},
-    {symbol:"MGLU3",name:"Magazine Luiza",market:"BR"},
-    {symbol:"PRIO3",name:"PRIO",market:"BR"},
-    {symbol:"ELET3",name:"Eletrobras / Axia Energia",market:"BR"},
-    {symbol:"AXIA3",name:"Axia Energia",market:"BR"},
-    {symbol:"LREN3",name:"Lojas Renner",market:"BR"},
-    {symbol:"SBSP3",name:"Sabesp",market:"BR"},
-    {symbol:"RADL3",name:"RD Saúde",market:"BR"},
-    {symbol:"TOTS3",name:"TOTVS",market:"BR"},
-    {symbol:"EGIE3",name:"Engie Brasil",market:"BR"},
-    {symbol:"AAPL",name:"Apple",market:"US"},
-    {symbol:"MSFT",name:"Microsoft",market:"US"},
-    {symbol:"NVDA",name:"NVIDIA",market:"US"},
-    {symbol:"AMZN",name:"Amazon",market:"US"},
-    {symbol:"GOOGL",name:"Alphabet",market:"US"},
-    {symbol:"META",name:"Meta Platforms",market:"US"},
-    {symbol:"TSLA",name:"Tesla",market:"US"},
-    {symbol:"WMT",name:"Walmart",market:"US"},
-    {symbol:"KO",name:"Coca-Cola",market:"US"},
-    {symbol:"DIS",name:"Walt Disney",market:"US"}
+  const SUPABASE_URL='https://fpbnbmieqwjxozhhndvv.supabase.co';
+  const SUPABASE_KEY='sb_publishable_zBfaTBnIiodCGT8bZA2jNA_m4Ko317t';
+  const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+  const knownAssets=[
+    {symbol:"PETR4",name:"Petrobras PN",market:"BR"},{symbol:"PETR3",name:"Petrobras ON",market:"BR"},{symbol:"VALE3",name:"Vale",market:"BR"},{symbol:"ITUB4",name:"Itaú Unibanco",market:"BR"},{symbol:"ITSA4",name:"Itaúsa",market:"BR"},{symbol:"BBDC4",name:"Bradesco",market:"BR"},{symbol:"BBAS3",name:"Banco do Brasil",market:"BR"},{symbol:"WEGE3",name:"WEG",market:"BR"},{symbol:"ABEV3",name:"Ambev",market:"BR"},{symbol:"B3SA3",name:"B3",market:"BR"},{symbol:"BPAC11",name:"BTG Pactual",market:"BR"},{symbol:"RENT3",name:"Localiza",market:"BR"},{symbol:"SUZB3",name:"Suzano",market:"BR"},{symbol:"MGLU3",name:"Magazine Luiza",market:"BR"},{symbol:"PRIO3",name:"PRIO",market:"BR"},{symbol:"ELET3",name:"Eletrobras / Axia Energia",market:"BR"},{symbol:"AXIA3",name:"Axia Energia",market:"BR"},{symbol:"LREN3",name:"Lojas Renner",market:"BR"},{symbol:"SBSP3",name:"Sabesp",market:"BR"},{symbol:"RADL3",name:"RD Saúde",market:"BR"},{symbol:"TOTS3",name:"TOTVS",market:"BR"},{symbol:"EGIE3",name:"Engie Brasil",market:"BR"},{symbol:"AAPL",name:"Apple",market:"US"},{symbol:"MSFT",name:"Microsoft",market:"US"},{symbol:"NVDA",name:"NVIDIA",market:"US"},{symbol:"AMZN",name:"Amazon",market:"US"},{symbol:"GOOGL",name:"Alphabet",market:"US"},{symbol:"META",name:"Meta Platforms",market:"US"},{symbol:"TSLA",name:"Tesla",market:"US"},{symbol:"WMT",name:"Walmart",market:"US"},{symbol:"KO",name:"Coca-Cola",market:"US"},{symbol:"DIS",name:"Walt Disney",market:"US"}
   ];
-
-  const usSymbols = new Set(["AAPL","MSFT","NVDA","AMZN","GOOGL","META","TSLA","WMT","KO","DIS"]);
-  const tbody = document.getElementById("assets");
-  const search = document.getElementById("search");
-  const exchange = document.getElementById("exchange");
-  const mensagemMercado = document.getElementById("mensagem-mercado");
-  let cotacoesBanco = {};
-  let assets = [...knownAssets];  function dinheiro(valor, moeda) {
-    const numero = Number(valor);
-    if (valor === null || valor === undefined || valor === "" || !Number.isFinite(numero)) return "—";
-    return numero.toLocaleString("pt-BR", {
-      style:"currency", currency:moeda || "BRL"
-    });
+  const usSymbols=new Set(["AAPL","MSFT","NVDA","AMZN","GOOGL","META","TSLA","WMT","KO","DIS"]);
+  const tbody=document.getElementById("assets"),search=document.getElementById("search"),exchange=document.getElementById("exchange"),mensagemMercado=document.getElementById("mensagem-mercado");
+  let cotacoesBanco={},assets=[...knownAssets],currentUser=null,activeRound=null,participant=null,portfolioRows=[];
+  function dinheiro(valor,moeda="BRL"){const n=Number(valor);if(valor===null||valor===undefined||valor===""||!Number.isFinite(n))return "—";return n.toLocaleString("pt-BR",{style:"currency",currency:moeda});}
+  function dataHora(valor){if(!valor)return "Sem registro";const d=new Date(valor);if(Number.isNaN(d.getTime()))return "Data indisponível";return d.toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"});}
+  async function carregarCotacoesBanco(){const botao=document.getElementById("btn-atualizar-mercado");botao.disabled=true;mensagemMercado.textContent="Buscando ativos no Supabase...";try{
+    const {data,error}=await supabaseClient.from("market_assets").select("symbol,name,price,updated_at").order("symbol");if(error)throw error;
+    cotacoesBanco={};const listaBanco=data||[];listaBanco.forEach(item=>{const s=String(item.symbol||"").trim().toUpperCase();if(s)cotacoesBanco[s]={...item,symbol:s};});
+    const mapa=new Map();knownAssets.forEach(a=>mapa.set(a.symbol,a));listaBanco.forEach(item=>{const s=String(item.symbol||"").trim().toUpperCase();if(!s)return;const e=mapa.get(s);mapa.set(s,{symbol:s,name:item.name||(e&&e.name)||s,market:(e&&e.market)||(usSymbols.has(s)?"US":"BR")});});
+    assets=Array.from(mapa.values()).sort((a,b)=>a.symbol.localeCompare(b.symbol));const latest=listaBanco.map(x=>x.updated_at).filter(Boolean).sort().pop();
+    mensagemMercado.textContent=listaBanco.length?"Lista carregada do banco. Registro mais recente: "+dataHora(latest)+".":"O banco não retornou ativos. Verifique as permissões da tabela market_assets.";renderAssets();if(currentUser)await carregarCarteira();
+  }catch(error){mensagemMercado.textContent="Erro ao carregar os ativos. Verifique conexão e permissões.";console.error(error);renderAssets();}finally{botao.disabled=false;}}
+  function renderAssets(){const q=search.value.toLowerCase().trim(),m=exchange.value;const filtered=assets.filter(a=>(m==="all"||a.market===m)&&(a.symbol.toLowerCase().includes(q)||a.name.toLowerCase().includes(q)||String(cotacoesBanco[a.symbol]?.name||"").toLowerCase().includes(q)));tbody.replaceChildren();
+    filtered.forEach(asset=>{const quote=cotacoesBanco[asset.symbol],price=quote?Number(quote.price):NaN,valid=quote&&quote.price!==null&&quote.price!==undefined&&quote.price!==""&&Number.isFinite(price)&&price>0;
+      const tr=document.createElement("tr"),tdA=document.createElement("td"),code=document.createElement("div"),name=document.createElement("div");code.className="symbol";code.textContent=asset.symbol;name.className="company";name.textContent=quote?.name||asset.name;tdA.append(code,name);
+      const tdM=document.createElement("td");tdM.textContent=asset.market==="BR"?"Brasil · B3":"EUA";const tdP=document.createElement("td");tdP.textContent=valid?dinheiro(price,asset.market==="US"?"USD":"BRL"):"Sem cotação válida";const tdD=document.createElement("td");tdD.textContent=quote?dataHora(quote.updated_at):"Aguardando cadastro";const tdO=document.createElement("td");
+      if(asset.market==="US"){tdO.textContent="Negociação indisponível";tdO.className="small";}else{const buy=document.createElement("button");buy.className="trade-button buy";buy.textContent="Comprar";buy.disabled=!valid||!currentUser;buy.title=!currentUser?"Faça login para negociar":!valid?"Preço inválido":"Comprar "+asset.symbol;buy.addEventListener("click",()=>operarAtivo(asset,"buy",price));const sell=document.createElement("button");sell.className="trade-button sell";sell.textContent="Vender";sell.disabled=!valid||!currentUser;sell.addEventListener("click",()=>operarAtivo(asset,"sell",price));tdO.append(buy,sell);}
+      tr.append(tdA,tdM,tdP,tdD,tdO);tbody.appendChild(tr);});
+    document.getElementById("assetCount").textContent=filtered.length+" ativos nesta lista. "+Object.keys(cotacoesBanco).length+" símbolos encontrados no banco.";
   }
-
-  function dataHora(valor) {
-    if (!valor) return "Sem registro";
-    const data = new Date(valor);
-    if (Number.isNaN(data.getTime())) return "Data indisponível";
-    return data.toLocaleString("pt-BR", {dateStyle:"short",timeStyle:"short"});
+  function showPage(page){document.querySelectorAll("main section").forEach(s=>s.classList.toggle("hidden",s.id!==page));document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active",t.dataset.page===page));if(page==="portfolio")carregarCarteira();}
+  document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>showPage(t.dataset.page)));search.addEventListener("input",renderAssets);exchange.addEventListener("change",renderAssets);document.getElementById("btn-atualizar-mercado").addEventListener("click",carregarCotacoesBanco);
+  const emailInput=document.getElementById("email-clube"),senhaInput=document.getElementById("senha-clube"),mensagemConta=document.getElementById("mensagem-clube"),botaoCadastro=document.getElementById("btn-cadastro-clube"),botaoLogin=document.getElementById("btn-login-clube"),botaoSair=document.getElementById("btn-sair-clube");
+  function mostrarEstadoConta(on){botaoCadastro.hidden=on;botaoLogin.hidden=on;botaoSair.hidden=!on;}
+  async function carregarSaldoClube(){if(!currentUser){document.getElementById("saldo-resumo").textContent="Entre na conta";document.getElementById("saldo-real-clube").textContent="Entre na sua conta para consultar seu saldo.";return;}
+    const {data:perfil,error}=await supabaseClient.from("profiles").select("virtual_balance").eq("id",currentUser.id).maybeSingle();if(error||!perfil){document.getElementById("saldo-resumo").textContent="Indisponível";document.getElementById("saldo-real-clube").textContent="Não foi possível carregar o perfil.";return;}
+    const bal=Number(perfil.virtual_balance);document.getElementById("saldo-real-clube").textContent="Saldo geral do perfil: "+dinheiro(bal)+"; o saldo da rodada é mostrado separadamente."; }
+  async function carregarRodadaParticipante(){activeRound=null;participant=null;if(!currentUser)return;
+    const {data:round,error:roundError}=await supabaseClient.from("monthly_rounds").select("id,name,starting_budget,start_date,end_date,status").eq("status","active").maybeSingle();
+    if(roundError){console.warn("Não foi possível consultar rodada ativa",roundError);return;}if(!round)return;activeRound=round;
+    const {data:part,error:partError}=await supabaseClient.from("round_participants").select("id,round_id,user_id,initial_budget,cash_balance").eq("round_id",round.id).eq("user_id",currentUser.id).maybeSingle();
+    if(partError){console.warn("Não foi possível consultar participação",partError);return;}participant=part||null;
   }
-
-  async function carregarCotacoesBanco() {
-    const botao = document.getElementById("btn-atualizar-mercado");
-    botao.disabled = true;
-    mensagemMercado.textContent = "Buscando ativos no Supabase...";
-
-    try {
-      const {data,error} = await supabaseClient
-        .from("market_assets")
-        .select("symbol,name,price,updated_at")
-        .order("symbol");
-
-      if (error) throw error;
-
-      cotacoesBanco = {};
-      const listaBanco = data || [];
-
-      listaBanco.forEach(item => {
-        const simbolo = String(item.symbol || "").trim().toUpperCase();
-        if (!simbolo) return;
-        cotacoesBanco[simbolo] = {...item,symbol:simbolo};
-      });
-
-      const mapa = new Map();
-      knownAssets.forEach(item => mapa.set(item.symbol,item));
-
-      listaBanco.forEach(item => {
-        const symbol = String(item.symbol || "").trim().toUpperCase();
-        if (!symbol) return;
-        const existente = mapa.get(symbol);
-        mapa.set(symbol,{
-          symbol,
-          name: item.name || (existente && existente.name) || symbol,
-          market: (existente && existente.market) || (usSymbols.has(symbol) ? "US" : "BR")
-        });
-      });
-
-      assets = Array.from(mapa.values()).sort((a,b) => a.symbol.localeCompare(b.symbol));
-
-      const horarioMaisRecente = listaBanco
-        .map(item => item.updated_at)
-        .filter(Boolean)
-        .sort()
-        .pop();
-
-      mensagemMercado.textContent = listaBanco.length
-        ? "Lista carregada do banco. Registro mais recente: " + dataHora(horarioMaisRecente) + "."
-        : "O banco não retornou ativos. Verifique as permissões da tabela market_assets.";
-
-      renderAssets();
-    } catch (error) {
-      mensagemMercado.textContent =
-        "Erro ao carregar os ativos. Verifique a conexão e as permissões de leitura do Supabase.";
-      console.error("Erro ao carregar ativos:",error);
-      renderAssets();
-    } finally {
-      botao.disabled = false;
-    }
+  function atualizarResumo(){const cash=participant?Number(participant.cash_balance):NaN,assetsValue=portfolioRows.reduce((sum,p)=>sum+p.marketValue,0),total=Number.isFinite(cash)?cash+assetsValue:NaN,initial=participant?Number(participant.initial_budget):NaN;
+    document.getElementById("saldo-resumo").textContent=Number.isFinite(cash)?dinheiro(cash):"Sem participação";
+    document.getElementById("saldo-detalhe").textContent=participant?"Rodada: "+(activeRound?.name||"ativa"):"Entre e participe de uma rodada ativa.";
+    document.getElementById("portfolio-cash").textContent=Number.isFinite(cash)?dinheiro(cash):"—";document.getElementById("portfolio-assets-value").textContent=dinheiro(assetsValue);document.getElementById("portfolio-total").textContent=Number.isFinite(total)?dinheiro(total):"—";
+    document.getElementById("patrimonio-resumo").textContent=Number.isFinite(total)?dinheiro(total):"—";const result=Number.isFinite(total)&&Number.isFinite(initial)?total-initial:NaN;const resultEl=document.getElementById("resultado-resumo");resultEl.textContent=Number.isFinite(result)?dinheiro(result):"—";resultEl.style.color=Number.isFinite(result)&&result<0?"#ff8585": "var(--green)";
   }
-
-  function renderAssets() {
-    const query = search.value.toLowerCase().trim();
-    const mercado = exchange.value;
-
-    const filtrados = assets.filter(asset =>
-      (mercado === "all" || asset.market === mercado) &&
-      (asset.symbol.toLowerCase().includes(query) ||
-       asset.name.toLowerCase().includes(query) ||
-       String(cotacoesBanco[asset.symbol]?.name || "").toLowerCase().includes(query))
-    );
-
-    tbody.replaceChildren();
-
-    filtrados.forEach(asset => {
-      const cotacao = cotacoesBanco[asset.symbol];
-      const tr = document.createElement("tr");
-      const tdAtivo = document.createElement("td");
-      const codigo = document.createElement("div");
-      const nome = document.createElement("div");
-
-      codigo.className = "symbol";
-      codigo.textContent = asset.symbol;
-      nome.className = "company";
-      nome.textContent = cotacao?.name || asset.name;
-      tdAtivo.append(codigo,nome);
-
-      const tdMercado = document.createElement("td");
-      tdMercado.textContent = asset.market === "BR" ? "Brasil · B3" : "EUA";
-
-      const tdPreco = document.createElement("td");
-      const preco = cotacao ? Number(cotacao.price) : NaN;
-      const precoValido = cotacao &&
-        cotacao.price !== null &&
-        cotacao.price !== undefined &&
-        cotacao.price !== "" &&
-        Number.isFinite(preco) &&
-        preco > 0;
-
-      tdPreco.textContent = precoValido
-        ? dinheiro(preco,asset.market === "US" ? "USD" : "BRL")
-        : "Sem cotação válida";
-
-      const tdAtualizacao = document.createElement("td");
-      tdAtualizacao.textContent = cotacao
-        ? dataHora(cotacao.updated_at)
-        : "Aguardando cadastro";
-
-      tr.append(tdAtivo,tdMercado,tdPreco,tdAtualizacao);
-      tbody.appendChild(tr);
-    });
-
-    document.getElementById("assetCount").textContent =
-      filtrados.length + " ativos nesta lista. " +
-      Object.keys(cotacoesBanco).length +
-      " símbolos encontrados no banco.";
+  async function carregarCarteira(){const msg=document.getElementById("portfolio-message"),pos=document.getElementById("portfolio-positions"),empty=document.getElementById("portfolio-empty");pos.replaceChildren();portfolioRows=[];
+    if(!currentUser){msg.textContent="Entre na conta para ver sua carteira.";empty.classList.add("hidden");atualizarResumo();return;}
+    await carregarRodadaParticipante();if(!activeRound){msg.textContent="Não existe rodada ativa neste momento.";empty.classList.add("hidden");atualizarResumo();return;}if(!participant){msg.textContent="Você não está inscrito na rodada ativa. Se a rodada foi ativada antes do seu cadastro, peça ao administrador para verificar sua participação.";empty.classList.add("hidden");atualizarResumo();return;}
+    msg.textContent="Rodada: "+activeRound.name+" · saldo e posições desta rodada.";const {data,error}=await supabaseClient.from("investments").select("asset_symbol,quantity,price_per_unit,operation").eq("user_id",currentUser.id).eq("round_id",activeRound.id);
+    if(error){msg.textContent="Erro ao carregar carteira: "+error.message;atualizarResumo();return;}
+    const map={};(data||[]).forEach(row=>{const s=row.asset_symbol;if(!map[s])map[s]={symbol:s,quantity:0,buyQty:0,buyCost:0};const qty=Number(row.quantity)||0;if(row.operation==="buy"){map[s].quantity+=qty;map[s].buyQty+=qty;map[s].buyCost+=qty*(Number(row.price_per_unit)||0);}else if(row.operation==="sell"){map[s].quantity-=qty;}});
+    portfolioRows=Object.values(map).filter(p=>p.quantity>0.0000001).map(p=>{const asset=assets.find(a=>a.symbol===p.symbol)||{symbol:p.symbol,name:p.symbol,market:usSymbols.has(p.symbol)?"US":"BR"};const quote=cotacoesBanco[p.symbol],price=quote&&Number(quote.price)>0?Number(quote.price):NaN,avg=p.buyQty>0?p.buyCost/p.buyQty:0,marketValue=Number.isFinite(price)?price*p.quantity:0,profit=Number.isFinite(price)?(price-avg)*p.quantity:NaN;return {...p,asset,price,avg,marketValue,profit};});
+    portfolioRows.forEach(p=>{const tr=document.createElement("tr");const cells=[p.symbol+" — "+p.asset.name,p.quantity.toLocaleString("pt-BR"),dinheiro(p.avg,p.asset.market==="US"?"USD":"BRL"),Number.isFinite(p.price)?dinheiro(p.price,p.asset.market==="US"?"USD":"BRL"):"Sem cotação",dinheiro(p.marketValue,p.asset.market==="US"?"USD":"BRL"),Number.isFinite(p.profit)?dinheiro(p.profit,p.asset.market==="US"?"USD":"BRL"):"—"];cells.forEach((text,i)=>{const td=document.createElement("td");td.textContent=text;if(i===5&&Number.isFinite(p.profit))td.className=p.profit<0?"position-loss":"position-profit";tr.appendChild(td);});pos.appendChild(tr);});
+    empty.classList.toggle("hidden",portfolioRows.length>0);if(portfolioRows.length===0)empty.textContent="Você ainda não possui ativos nesta rodada. Vá ao Mercado para fazer uma compra simulada.";atualizarResumo();
   }
-
-  function showPage(page) {
-    document.querySelectorAll("main section").forEach(section => {
-      section.classList.toggle("hidden",section.id !== page);
-    });
-    document.querySelectorAll(".tab").forEach(tab => {
-      tab.classList.toggle("active",tab.dataset.page === page);
-    });
+  async function operarAtivo(asset,operation,price){if(!currentUser){alert("Faça login antes de negociar.");showPage("account");return;}if(asset.market!=="BR"){alert("Negociações em dólares ainda não estão habilitadas.");return;}if(!Number.isFinite(price)||price<=0){alert("Não há cotação válida para este ativo.");return;}
+    const quantityText=prompt((operation==="buy"?"Comprar ":"Vender ")+asset.symbol+"\nPreço atual: "+dinheiro(price)+"\nDigite a quantidade (pode ser fracionária, por exemplo 1 ou 0,5):");if(quantityText===null)return;const quantity=Number(quantityText.replace(",","."));if(!Number.isFinite(quantity)||quantity<=0){alert("Digite uma quantidade válida maior que zero.");return;}const total=Math.round(price*quantity*100)/100;
+    if(!confirm((operation==="buy"?"Confirmar compra":"Confirmar venda")+"\n"+asset.symbol+"\nQuantidade: "+quantity+"\nPreço por unidade: "+dinheiro(price)+"\nTotal estimado: "+dinheiro(total)+"\n\nEsta é uma operação simulada."))return;
+    try{const {data,error}=await supabaseClient.rpc("trade_asset",{p_symbol:asset.symbol,p_quantity:quantity,p_operation:operation});if(error)throw error;alert((operation==="buy"?"Compra":"Venda")+" simulada registrada!\nTotal: "+dinheiro(Number(data?.total??total)));await carregarCarteira();}catch(e){alert("Não foi possível concluir a operação:\n"+e.message);}
   }
-
-  document.querySelectorAll(".tab").forEach(tab => {
-    tab.addEventListener("click",() => showPage(tab.dataset.page));
-  });
-
-  search.addEventListener("input",renderAssets);
-  exchange.addEventListener("change",renderAssets);
-
-  document.getElementById("btn-atualizar-mercado")
-    .addEventListener("click",carregarCotacoesBanco);
-
-  const emailInput = document.getElementById("email-clube");
-  const senhaInput = document.getElementById("senha-clube");
-  const mensagemConta = document.getElementById("mensagem-clube");
-  const botaoCadastro = document.getElementById("btn-cadastro-clube");
-  const botaoLogin = document.getElementById("btn-login-clube");
-  const botaoSair = document.getElementById("btn-sair-clube");
-
-  function mostrarEstadoConta(conectado) {
-    botaoCadastro.hidden = conectado;
-    botaoLogin.hidden = conectado;
-    botaoSair.hidden = !conectado;
+  botaoCadastro.addEventListener("click",async()=>{const email=emailInput.value.trim(),senha=senhaInput.value;if(!email||!senha){mensagemConta.textContent="Preencha o e-mail e a senha.";return;}if(senha.length<6){mensagemConta.textContent="A senha precisa ter pelo menos 6 caracteres.";return;}mensagemConta.textContent="Criando sua conta...";const {error}=await supabaseClient.auth.signUp({email,password:senha});mensagemConta.textContent=error?"Erro no cadastro: "+error.message:"Cadastro enviado! Se a confirmação por e-mail estiver ativada, confira sua caixa de entrada.";});
+  botaoLogin.addEventListener("click",async()=>{const email=emailInput.value.trim(),senha=senhaInput.value;if(!email||!senha){mensagemConta.textContent="Digite seu e-mail e sua senha.";return;}mensagemConta.textContent="Entrando...";const {error}=await supabaseClient.auth.signInWithPassword({email,password:senha});if(error){mensagemConta.textContent="Erro ao entrar: "+error.message;return;}mensagemConta.textContent="Login realizado com sucesso!";await atualizarSessao();});
+  botaoSair.addEventListener("click",async()=>{const {error}=await supabaseClient.auth.signOut();if(error){mensagemConta.textContent="Não foi possível sair da conta.";return;}mensagemConta.textContent="Você saiu da sua conta.";await atualizarSessao();});
+  async function atualizarSessao(){const {data}=await supabaseClient.auth.getSession();currentUser=data?.session?.user||null;mostrarEstadoConta(Boolean(currentUser));if(currentUser){mensagemConta.textContent="Você está conectado!";await carregarSaldoClube();await iniciarPainelAdmin();}else{document.getElementById("saldo-real-clube").textContent="";document.getElementById("painel-admin-clube").classList.add("hidden");}await carregarCarteira();renderAssets();}
+  async function iniciarPainelAdmin(){const painel=document.getElementById("painel-admin-clube");if(!currentUser){painel.classList.add("hidden");return;}const {data:perfil,error}=await supabaseClient.from("profiles").select("role").eq("id",currentUser.id).maybeSingle();if(error||perfil?.role!=="admin"){painel.classList.add("hidden");return;}painel.classList.remove("hidden");await carregarRodadasAdmin();}
+  document.getElementById("admin-criar-rodada").addEventListener("click",async function(){const botao=this,m=document.getElementById("admin-mensagem-rodada"),nome=document.getElementById("admin-nome-rodada").value.trim(),inicio=document.getElementById("admin-inicio-rodada").value,fim=document.getElementById("admin-fim-rodada").value,orcamento=Number(document.getElementById("admin-orcamento-rodada").value);if(!nome||!inicio||!fim||!Number.isFinite(orcamento)||orcamento<=0){m.textContent="Preencha todos os campos com valores válidos.";return;}if(fim<inicio){m.textContent="A data final deve ser igual ou posterior à inicial.";return;}botao.disabled=true;m.textContent="Criando rodada...";try{const {data,error}=await supabaseClient.rpc("criar_rodada_mensal",{p_nome:nome,p_inicio:inicio,p_fim:fim,p_orcamento:orcamento});if(error)throw error;m.textContent="Rascunho criado com sucesso. Identificador: "+data;await carregarRodadasAdmin();}catch(e){m.textContent="Não foi possível criar: "+e.message;}finally{botao.disabled=false;}});
+  async function carregarRodadasAdmin(){const lista=document.getElementById("admin-lista-rodadas"),{data,error}=await supabaseClient.from("monthly_rounds").select("id,name,start_date,end_date,starting_budget,status,created_at").order("created_at",{ascending:false});lista.replaceChildren();const title=document.createElement("h3");title.textContent="Rodadas do Clube";lista.appendChild(title);if(error){const p=document.createElement("p");p.textContent="Erro ao carregar rodadas: "+error.message;lista.appendChild(p);return;}if(!data?.length){const p=document.createElement("p");p.textContent="Nenhuma rodada encontrada.";lista.appendChild(p);return;}
+    data.forEach(r=>{const card=document.createElement("div");card.className="round-card";const name=document.createElement("h4");name.textContent=r.name;const budget=document.createElement("p");budget.textContent="Orçamento por participante: "+dinheiro(Number(r.starting_budget));const dates=document.createElement("p");dates.textContent="Período: "+r.start_date+" até "+r.end_date;const status=document.createElement("p");status.textContent="Status: "+r.status;
+      const ranking=document.createElement("button");ranking.className="secondary";ranking.textContent="Ver ranking";ranking.addEventListener("click",async()=>{ranking.disabled=true;try{const {data:rank,error:e}=await supabaseClient.rpc("ranking_rodada",{p_rodada_id:r.id});if(e)throw e;let out=card.querySelector(".resultado-ranking");if(!out){out=document.createElement("pre");out.className="resultado-ranking";out.style.cssText="white-space:pre-wrap;overflow-wrap:anywhere;color:white;margin-top:12px;";card.appendChild(out);}out.textContent=!rank?.length?"Ainda não há participantes nesta rodada.":rank.map((p,i)=>(i+1)+"º "+(p.username||"Participante")+"\nPatrimônio: "+dinheiro(Number(p.patrimonio_total))+"\nResultado: "+dinheiro(Number(p.lucro_prejuizo))+"\nRentabilidade: "+Number(p.rentabilidade_percentual).toLocaleString("pt-BR")+"%").join("\n\n");}catch(e){alert("Não foi possível carregar ranking: "+e.message);}finally{ranking.disabled=false;}});
+      if(r.status==="draft"){const activate=document.createElement("button");activate.className="primary";activate.style.marginLeft="8px";activate.textContent="Iniciar rodada";activate.addEventListener("click",async()=>{if(!confirm("Deseja iniciar esta rodada? Os preços atuais serão registrados como preços iniciais."))return;activate.disabled=true;activate.textContent="Iniciando...";try{const {data,error}=await supabaseClient.rpc("ativar_rodada_mensal",{p_rodada_id:r.id});if(error)throw error;alert(data||"Rodada iniciada!");await carregarRodadasAdmin();await carregarCarteira();}catch(e){alert("Erro ao iniciar rodada: "+e.message);activate.disabled=false;activate.textContent="Iniciar rodada";}});card.appendChild(activate);}
+      if(r.status==="active"){const close=document.createElement("button");close.className="secondary";close.style.marginLeft="8px";close.textContent="Encerrar rodada";close.addEventListener("click",async()=>{if(!confirm("Tem certeza que deseja encerrar esta rodada?"))return;close.disabled=true;close.textContent="Encerrando...";try{const {data,error}=await supabaseClient.rpc("encerrar_rodada_mensal",{p_rodada_id:r.id});if(error)throw error;alert(data||"Rodada encerrada!");await carregarRodadasAdmin();await carregarCarteira();}catch(e){alert("Erro ao encerrar rodada: "+e.message);close.disabled=false;close.textContent="Encerrar rodada";}});card.appendChild(close);}
+      card.append(name,budget,dates,status,ranking);lista.appendChild(card);});
   }
-
-  async function carregarSaldoClube() {
-    const {data:sessaoData,error:sessaoErro} = await supabaseClient.auth.getSession();
-
-    if (sessaoErro || !sessaoData.session) {
-      document.getElementById("saldo-resumo").textContent = "Entre na conta";
-      document.getElementById("saldo-real-clube").textContent =
-        "Entre na sua conta para consultar seu saldo.";
-      return;
-    }
-
-    const usuario = sessaoData.session.user;
-    const {data:perfil,error} = await supabaseClient
-      .from("profiles")
-      .select("virtual_balance")
-      .eq("id",usuario.id)
-      .maybeSingle();
-
-    if (error || !perfil) {
-      document.getElementById("saldo-resumo").textContent = "Indisponível";
-      document.getElementById("saldo-real-clube").textContent =
-        "Não foi possível carregar o perfil. Verifique o cadastro do perfil no banco.";
-      return;
-    }
-
-    const saldo = Number(perfil.virtual_balance);
-    document.getElementById("saldo-resumo").textContent =
-      Number.isFinite(saldo) ? dinheiro(saldo,"BRL") : "Indisponível";
-    document.getElementById("saldo-real-clube").textContent =
-      "Saldo do perfil: " + (Number.isFinite(saldo) ? dinheiro(saldo,"BRL") : "indisponível") +
-      ". Este valor não substitui o saldo de uma rodada ativa.";
-  }
-
-  botaoCadastro.addEventListener("click",async function() {
-    const email = emailInput.value.trim();
-    const senha = senhaInput.value;
-
-    if (!email || !senha) {
-      mensagemConta.textContent = "Preencha o e-mail e a senha.";
-      return;
-    }
-
-    if (senha.length < 6) {
-      mensagemConta.textContent = "A senha precisa ter pelo menos 6 caracteres.";
-      return;
-    }
-
-    mensagemConta.textContent = "Criando sua conta...";
-    const {error} = await supabaseClient.auth.signUp({email,password:senha});
-
-    mensagemConta.textContent = error
-      ? "Erro no cadastro: " + error.message
-      : "Cadastro enviado! Se a confirmação por e-mail estiver ativada, confira sua caixa de entrada.";
-  });
-
-  botaoLogin.addEventListener("click",async function() {
-    const email = emailInput.value.trim();
-    const senha = senhaInput.value;
-
-    if (!email || !senha) {
-      mensagemConta.textContent = "Digite seu e-mail e sua senha.";
-      return;
-    }
-
-    mensagemConta.textContent = "Entrando...";
-    const {error} = await supabaseClient.auth.signInWithPassword({email,password:senha});
-
-    if (error) {
-      mensagemConta.textContent = "Erro ao entrar: " + error.message;
-      return;
-    }
-
-    mensagemConta.textContent = "Login realizado com sucesso!";
-    mostrarEstadoConta(true);
-    await carregarSaldoClube();
-    await iniciarPainelAdmin();
-  });
-
-  botaoSair.addEventListener("click",async function() {
-    const {error} = await supabaseClient.auth.signOut();
-
-    if (error) {
-      mensagemConta.textContent = "Não foi possível sair da conta.";
-      return;
-    }
-
-    mensagemConta.textContent = "Você saiu da sua conta.";
-    mostrarEstadoConta(false);
-    document.getElementById("saldo-resumo").textContent = "Entre na conta";
-    document.getElementById("saldo-real-clube").textContent = "";
-    document.getElementById("painel-admin-clube").classList.add("hidden");
-  });
-
-  async function iniciarPainelAdmin() {
-    const painel = document.getElementById("painel-admin-clube");
-    const {data,error} = await supabaseClient.auth.getSession();
-
-    if (error || !data.session) {
-      painel.classList.add("hidden");
-      return;
-    }
-
-    const {data:perfil,error:erroPerfil} = await supabaseClient
-      .from("profiles")
-      .select("role")
-      .eq("id",data.session.user.id)
-      .maybeSingle();
-
-    if (erroPerfil || perfil?.role !== "admin") {
-      painel.classList.add("hidden");
-      return;
-    }
-
-    painel.classList.remove("hidden");
-    await carregarRodadasAdmin();
-  }
-
-  document.getElementById("admin-criar-rodada")
-    .addEventListener("click",async function() {
-      const botao = this;
-      const mensagem = document.getElementById("admin-mensagem-rodada");
-      const nome = document.getElementById("admin-nome-rodada").value.trim();
-      const inicio = document.getElementById("admin-inicio-rodada").value;
-      const fim = document.getElementById("admin-fim-rodada").value;
-      const orcamento = Number(document.getElementById("admin-orcamento-rodada").value);
-
-      if (!nome || !inicio || !fim || !Number.isFinite(orcamento) || orcamento <= 0) {
-        mensagem.textContent = "Preencha todos os campos com valores válidos.";
-        return;
-      }
-
-      if (fim < inicio) {
-        mensagem.textContent = "A data final deve ser igual ou posterior à inicial.";
-        return;
-      }
-
-      botao.disabled = true;
-      mensagem.textContent = "Criando rodada...";
-
-      try {
-        const {data,error} = await supabaseClient.rpc("criar_rodada_mensal",{
-          p_nome:nome,
-          p_inicio:inicio,
-          p_fim:fim,
-          p_orcamento:orcamento
-        });
-
-        if (error) throw error;
-
-        mensagem.textContent = "Rascunho criado com sucesso. Identificador: " + data;
-        await carregarRodadasAdmin();
-
-      } catch (erro) {
-        mensagem.textContent = "Não foi possível criar: " + erro.message;
-      } finally {
-        botao.disabled = false;
-      }
-    });  async function carregarRodadasAdmin() {
-    const lista = document.getElementById("admin-lista-rodadas");
-
-    const {data,error} = await supabaseClient
-      .from("monthly_rounds")
-      .select("id,name,start_date,end_date,starting_budget,status,created_at")
-      .order("created_at",{ascending:false});
-
-    lista.replaceChildren();
-
-    const titulo = document.createElement("h3");
-    titulo.textContent = "Rodadas do Clube";
-    lista.appendChild(titulo);
-
-    if (error) {
-      const aviso = document.createElement("p");
-      aviso.textContent = "Erro ao carregar rodadas: " + error.message;
-      lista.appendChild(aviso);
-      return;
-    }
-
-    if (!data || data.length === 0) {
-      const aviso = document.createElement("p");
-      aviso.textContent = "Nenhuma rodada encontrada.";
-      lista.appendChild(aviso);
-      return;
-    }
-
-    data.forEach(rodada => {
-      const cartao = document.createElement("div");
-      cartao.className = "round-card";
-
-      const nome = document.createElement("h4");
-      nome.textContent = rodada.name;
-
-      const orcamento = document.createElement("p");
-      orcamento.textContent = "Orçamento por participante: " +
-        dinheiro(Number(rodada.starting_budget),"BRL");
-
-      const datas = document.createElement("p");
-      datas.textContent = "Período: " + rodada.start_date + " até " + rodada.end_date;
-
-      const status = document.createElement("p");
-      status.textContent = "Status: " + rodada.status;
-
-      // BOTÃO DE RANKING
-      const botaoRanking = document.createElement("button");
-      botaoRanking.className = "secondary";
-      botaoRanking.textContent = "Ver ranking";
-
-      botaoRanking.addEventListener("click",async function() {
-        botaoRanking.disabled = true;
-
-        try {
-          const {data:ranking,error:erroRanking} = await supabaseClient.rpc(
-            "ranking_rodada",
-            {p_rodada_id:rodada.id}
-          );
-
-          if (erroRanking) throw erroRanking;
-
-          let resultado = cartao.querySelector(".resultado-ranking");
-
-          if (!resultado) {
-            resultado = document.createElement("pre");
-            resultado.className = "resultado-ranking";
-            resultado.style.cssText =
-              "white-space:pre-wrap;overflow-wrap:anywhere;color:white;margin-top:12px;";
-            cartao.appendChild(resultado);
-          }
-
-          resultado.textContent = !ranking || ranking.length === 0
-            ? "Ainda não há participantes nesta rodada."
-            : ranking.map((p,i) =>
-                (i+1) + "º " + (p.username || "Participante") +
-                "\nPatrimônio: " + dinheiro(Number(p.patrimonio_total),"BRL") +
-                "\nResultado: " + dinheiro(Number(p.lucro_prejuizo),"BRL") +
-                "\nRentabilidade: " +
-                Number(p.rentabilidade_percentual).toLocaleString("pt-BR") + "%"
-              ).join("\n\n");
-
-        } catch (erro) {
-          alert("Não foi possível carregar o ranking: " + erro.message);
-        } finally {
-          botaoRanking.disabled = false;
-        }
-      });
-
-      // BOTÃO DE INICIAR RODADA
-      if (rodada.status === "draft") {
-        const botaoAtivar = document.createElement("button");
-        botaoAtivar.className = "primary";
-        botaoAtivar.style.marginLeft = "8px";
-        botaoAtivar.textContent = "Iniciar rodada";
-
-        botaoAtivar.addEventListener("click", async () => {
-          const confirmado = confirm(
-            "Deseja iniciar esta rodada? Os preços atuais serão registrados como preços iniciais."
-          );
-
-          if (!confirmado) return;
-
-          botaoAtivar.disabled = true;
-          botaoAtivar.textContent = "Iniciando...";
-
-          try {
-            const {data,error} = await supabaseClient.rpc(
-              "ativar_rodada_mensal",
-              {p_rodada_id:rodada.id}
-            );
-
-            if (error) throw error;
-
-            alert(data || "Rodada iniciada com sucesso!");
-            await carregarRodadasAdmin();
-
-          } catch (erro) {
-            alert("Erro ao iniciar rodada: " + erro.message);
-            botaoAtivar.disabled = false;
-            botaoAtivar.textContent = "Iniciar rodada";
-          }
-        });
-
-        cartao.appendChild(botaoAtivar);
-      }
-
-      // BOTÃO DE ENCERRAR RODADA
-      if (rodada.status === "active") {
-        const botaoEncerrar = document.createElement("button");
-        botaoEncerrar.className = "secondary";
-        botaoEncerrar.style.marginLeft = "8px";
-        botaoEncerrar.textContent = "Encerrar rodada";
-
-        botaoEncerrar.addEventListener("click", async () => {
-          const confirmado = confirm(
-            "Tem certeza que deseja encerrar esta rodada?"
-          );
-
-          if (!confirmado) return;
-
-          botaoEncerrar.disabled = true;
-          botaoEncerrar.textContent = "Encerrando...";
-
-          try {
-            const {data,error} = await supabaseClient.rpc(
-              "encerrar_rodada_mensal",
-              {p_rodada_id:rodada.id}
-            );
-
-            if (error) throw error;
-
-            alert(data || "Rodada encerrada com sucesso!");
-            await carregarRodadasAdmin();
-
-          } catch (erro) {
-            alert("Erro ao encerrar rodada: " + erro.message);
-            botaoEncerrar.disabled = false;
-            botaoEncerrar.textContent = "Encerrar rodada";
-          }
-        });
-
-        cartao.appendChild(botaoEncerrar);
-      }
-
-      cartao.append(nome,orcamento,datas,status,botaoRanking);
-      lista.appendChild(cartao);
-    });
-  }
-
-  async function iniciarSite() {
-    const {data,error} = await supabaseClient.auth.getSession();
-
-    if (error) console.error("Erro ao consultar sessão:",error);
-
-    const conectado = Boolean(data?.session);
-    mostrarEstadoConta(conectado);
-
-    if (conectado) {
-      mensagemConta.textContent = "Você já está conectado!";
-      await carregarSaldoClube();
-      await iniciarPainelAdmin();
-    }
-
-    await carregarCotacoesBanco();
-  }
-
+  async function iniciarSite(){await atualizarSessao();await carregarCotacoesBanco();}
   iniciarSite();
-
-  // Recarrega os dados do banco a cada minuto.
-  // Isso não solicita novas cotações à API;
-  // o cron atualiza os preços no servidor.
   setInterval(carregarCotacoesBanco,60000);
 </script>
 </body>
