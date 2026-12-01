@@ -61,9 +61,24 @@ function criarLogoAtivo(symbol){
   const logo=document.createElement("div");logo.className="asset-logo";
   const fallback=document.createElement("span");fallback.className="logo-fallback";fallback.textContent=logoLetters(symbol);logo.appendChild(fallback);
   const domain=logoDomains[symbol];if(!domain)return logo;
-  const sources=[`https://icon.horse/icon/${domain}`,`https://www.google.com/s2/favicons?domain=${encodeURIComponent(domain)}&sz=128`,`https://icons.duckduckgo.com/ip3/${domain}.ico`];
-  let index=0;
-  function tryNext(){if(index>=sources.length)return;const img=document.createElement("img");img.alt=`Logo ${symbol}`;img.loading="lazy";img.decoding="async";img.referrerPolicy="no-referrer";img.onerror=()=>{img.remove();tryNext();};img.onload=()=>{if(img.naturalWidth>0){fallback.remove();logo.appendChild(img);}else{img.remove();tryNext();}};img.src=sources[index++];}
+  // Tenta provedores alternativos de favicon/logo. Se todos falharem, mantém o ticker.
+  const sources=[
+    `https://www.google.com/s2/favicons?domain=${encodeURIComponent(domain)}&sz=128`,
+    `https://cdn.brandfetch.io/${domain}/w/128/h/128?c=1`,
+    `https://logo.clearbit.com/${domain}?size=128`,
+    `https://icons.duckduckgo.com/ip3/${domain}.ico`,
+    `https://icon.horse/icon/${domain}`,
+    `https://favicon.im/${domain}?larger=true`
+  ];
+  let index=0,finished=false;
+  function tryNext(){
+    if(finished||index>=sources.length)return;
+    const img=document.createElement("img");img.alt=`Logo ${symbol}`;img.loading="lazy";img.decoding="async";img.referrerPolicy="no-referrer";
+    let timer=setTimeout(()=>{img.remove();tryNext();},5000);
+    img.onerror=()=>{clearTimeout(timer);img.remove();tryNext();};
+    img.onload=()=>{clearTimeout(timer);if(img.naturalWidth>0&&img.naturalHeight>0){finished=true;fallback.remove();logo.appendChild(img);}else{img.remove();tryNext();}};
+    img.src=sources[index++];
+  }
   tryNext();return logo;
 }
 async function carregarCotacoesBanco(){const btn=$("btn-atualizar-mercado");if(btn)btn.disabled=true;$("mensagem-mercado").textContent="Buscando ativos no banco...";try{const {data,error}=await supabaseClient.from("market_assets").select("symbol,name,price,updated_at").order("symbol");if(error)throw error;cotacoesBanco={};(data||[]).forEach(x=>{let s=String(x.symbol||"").trim().toUpperCase();if(s)cotacoesBanco[s]={...x,symbol:s};});let map=new Map(knownAssets.map(a=>[a.symbol,a]));(data||[]).forEach(x=>{const s=String(x.symbol||"").trim().toUpperCase();if(!s)return;const old=map.get(s);map.set(s,{symbol:s,name:x.name||old?.name||s,market:old?.market||(usSymbols.has(s)?"US":"BR"),sector:old?.sector||"Outros"});});assets=[...map.values()].sort((a,b)=>a.symbol.localeCompare(b.symbol));const latest=(data||[]).map(x=>x.updated_at).filter(Boolean).sort().pop();$("mensagem-mercado").textContent=data?.length?`Dados do banco · ${data.length} símbolos · atualização mais recente ${dataHora(latest)}`:"Nenhum ativo retornado pelo banco. Verifique a tabela market_assets.";renderAssets();renderFeatured();if(currentUser)await carregarCarteira();}catch(e){$("mensagem-mercado").textContent="Falha ao buscar mercado. Confira conexão/permissões.";console.error(e);renderAssets();}finally{if(btn)btn.disabled=false;}}
