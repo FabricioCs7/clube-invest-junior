@@ -56,15 +56,27 @@ function safeText(s){return String(s??"");}
 function showPage(page){document.querySelectorAll("main .page").forEach(s=>s.classList.toggle("hidden",s.id!==page));document.querySelectorAll(".bottom-nav .tab").forEach(t=>t.classList.toggle("active",t.dataset.page===page));if(page==="portfolio")carregarCarteira();if(page==="ranking")carregarRanking();if(page==="history")renderHistorico();window.scrollTo({top:0,behavior:"smooth"});}
 document.querySelectorAll(".bottom-nav .tab").forEach(t=>t.addEventListener("click",()=>showPage(t.dataset.page)));
 function logoLetters(symbol){return symbol.length<=3?symbol:symbol.slice(0,2)}
-const logoDomains={PETR4:"petrobras.com.br",PETR3:"petrobras.com.br",VALE3:"vale.com",ITUB4:"itau.com.br",ITSA4:"itausa.com.br",BBDC4:"bradesco.com.br",BBAS3:"bb.com.br",WEGE3:"weg.net",ABEV3:"ambev.com.br",B3SA3:"b3.com.br",BPAC11:"btgpactual.com",RENT3:"localiza.com",SUZB3:"suzano.com.br",MGLU3:"magazineluiza.com.br",PRIO3:"prio3.com.br",ELET3:"axia.com.br",AXIA3:"axia.com.br",LREN3:"lojasrenner.com.br",SBSP3:"sabesp.com.br",RADL3:"rdsaude.com.br",TOTS3:"totvs.com",EGIE3:"engie.com.br",AAPL:"apple.com",MSFT:"microsoft.com",NVDA:"nvidia.com",AMZN:"amazon.com",GOOGL:"google.com",META:"meta.com",TSLA:"tesla.com",WMT:"walmart.com",KO:"coca-cola.com",DIS:"disney.com"};
 function criarLogoAtivo(symbol){
-  const logo=document.createElement("div");logo.className="asset-logo";
-  const fallback=document.createElement("span");fallback.className="logo-fallback";fallback.textContent=logoLetters(symbol);logo.appendChild(fallback);
-  const domain=logoDomains[symbol];if(!domain)return logo;
-  const sources=[`https://icon.horse/icon/${domain}`,`https://www.google.com/s2/favicons?domain=${encodeURIComponent(domain)}&sz=128`,`https://icons.duckduckgo.com/ip3/${domain}.ico`,`https://unavatar.io/${domain}`];
-  let index=0;
-  function tryNext(){if(index>=sources.length)return;const img=document.createElement("img");img.alt=`Logo ${symbol}`;img.loading="lazy";img.decoding="async";img.referrerPolicy="no-referrer";img.onerror=()=>{img.remove();tryNext();};img.onload=()=>{if(img.naturalWidth>0){fallback.remove();logo.appendChild(img);}else{img.remove();tryNext();}};img.src=sources[index++];}
-  tryNext();return logo;
+  const logo=document.createElement("div");
+  logo.className="asset-logo";
+
+  const fallback=document.createElement("span");
+  fallback.className="logo-fallback";
+  fallback.textContent=logoLetters(symbol);
+  logo.appendChild(fallback);
+
+  const img=document.createElement("img");
+  img.alt=`Logo ${symbol}`;
+  img.loading="lazy";
+  img.decoding="async";
+  img.onerror=()=>{img.remove();};
+  img.onload=()=>{if(img.naturalWidth>0)fallback.remove();else img.remove();};
+
+  const arquivo=symbol==="PETR3"?"PETR4":symbol;
+  img.src=`${arquivo}.png`;
+  logo.appendChild(img);
+
+  return logo;
 }
 async function carregarCotacoesBanco(){const btn=$("btn-atualizar-mercado");if(btn)btn.disabled=true;$("mensagem-mercado").textContent="Buscando ativos no banco...";try{const {data,error}=await supabaseClient.from("market_assets").select("symbol,name,price,updated_at").order("symbol");if(error)throw error;cotacoesBanco={};(data||[]).forEach(x=>{let s=String(x.symbol||"").trim().toUpperCase();if(s)cotacoesBanco[s]={...x,symbol:s};});let map=new Map(knownAssets.map(a=>[a.symbol,a]));(data||[]).forEach(x=>{const s=String(x.symbol||"").trim().toUpperCase();if(!s)return;const old=map.get(s);map.set(s,{symbol:s,name:x.name||old?.name||s,market:old?.market||(usSymbols.has(s)?"US":"BR"),sector:old?.sector||"Outros"});});assets=[...map.values()].sort((a,b)=>a.symbol.localeCompare(b.symbol));const latest=(data||[]).map(x=>x.updated_at).filter(Boolean).sort().pop();$("mensagem-mercado").textContent=data?.length?`Dados do banco · ${data.length} símbolos · atualização mais recente ${dataHora(latest)}`:"Nenhum ativo retornado pelo banco. Verifique a tabela market_assets.";renderAssets();renderFeatured();if(currentUser)await carregarCarteira();}catch(e){$("mensagem-mercado").textContent="Falha ao buscar mercado. Confira conexão/permissões.";console.error(e);renderAssets();}finally{if(btn)btn.disabled=false;}}
 function renderAssetCard(a,compact=false){const quote=cotacoesBanco[a.symbol],p=Number(quote?.price),valid=quote?.price!==null&&quote?.price!==undefined&&quote?.price!==""&&Number.isFinite(p)&&p>0;const card=document.createElement("article");card.className="asset-card";const head=document.createElement("div");head.className="asset-head";const logo=criarLogoAtivo(a.symbol);const info=document.createElement("div");info.style.minWidth="0";const ticker=document.createElement("div");ticker.className="asset-ticker";ticker.textContent=a.symbol;const name=document.createElement("div");name.className="asset-name";name.textContent=quote?.name||a.name;info.append(ticker,name);const badge=document.createElement("span");badge.className="asset-market";badge.textContent=a.market==="BR"?"B3":"EUA";head.append(logo,info,badge);const fav=document.createElement("button");fav.className="favorite"+(favoriteSymbols.has(a.symbol)?" on":"");fav.title="Favoritar";fav.textContent=favoriteSymbols.has(a.symbol)?"★":"☆";fav.addEventListener("click",()=>{if(favoriteSymbols.has(a.symbol))favoriteSymbols.delete(a.symbol);else favoriteSymbols.add(a.symbol);localStorage.setItem("cij-favorites",JSON.stringify([...favoriteSymbols]));renderAssets();renderFeatured();});head.append(fav);const price=document.createElement("div");price.className="asset-price";price.textContent=valid?dinheiro(p,a.market==="US"?"USD":"BRL"):"Sem cotação";const upd=document.createElement("div");upd.className="asset-updated";upd.textContent=quote?`Atualizado: ${dataHora(quote.updated_at)}`:"Aguardando cotação";const actions=document.createElement("div");actions.className="asset-actions";const detail=document.createElement("button");detail.className="outline";detail.textContent="Detalhes";detail.addEventListener("click",()=>showAssetDetails(a));actions.append(detail);if(!compact){let buy=document.createElement("button");buy.className="trade-button buy";buy.textContent="Comprar";buy.disabled=!valid||!currentUser;buy.addEventListener("click",()=>operarAtivo(a,"buy",p));let sell=document.createElement("button");sell.className="trade-button sell";sell.textContent="Vender";sell.disabled=!valid||!currentUser;sell.addEventListener("click",()=>operarAtivo(a,"sell",p));actions.append(buy,sell);}card.append(head,price,upd,actions);return card;}
