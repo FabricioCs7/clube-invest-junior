@@ -47,7 +47,74 @@ const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const knownAssets=[
 {symbol:"PETR4",name:"Petrobras PN",market:"BR",sector:"Energia"},{symbol:"PETR3",name:"Petrobras ON",market:"BR",sector:"Energia"},{symbol:"VALE3",name:"Vale",market:"BR",sector:"Mineração"},{symbol:"ITUB4",name:"Itaú Unibanco",market:"BR",sector:"Financeiro"},{symbol:"ITSA4",name:"Itaúsa",market:"BR",sector:"Financeiro"},{symbol:"BBDC4",name:"Bradesco",market:"BR",sector:"Financeiro"},{symbol:"BBAS3",name:"Banco do Brasil",market:"BR",sector:"Financeiro"},{symbol:"WEGE3",name:"WEG",market:"BR",sector:"Indústria"},{symbol:"ABEV3",name:"Ambev",market:"BR",sector:"Consumo"},{symbol:"B3SA3",name:"B3",market:"BR",sector:"Financeiro"},{symbol:"BPAC11",name:"BTG Pactual",market:"BR",sector:"Financeiro"},{symbol:"RENT3",name:"Localiza",market:"BR",sector:"Serviços"},{symbol:"SUZB3",name:"Suzano",market:"BR",sector:"Materiais"},{symbol:"MGLU3",name:"Magazine Luiza",market:"BR",sector:"Varejo"},{symbol:"PRIO3",name:"PRIO",market:"BR",sector:"Energia"},{symbol:"ELET3",name:"Eletrobras / Axia Energia",market:"BR",sector:"Energia"},{symbol:"AXIA3",name:"Axia Energia",market:"BR",sector:"Energia"},{symbol:"LREN3",name:"Lojas Renner",market:"BR",sector:"Varejo"},{symbol:"SBSP3",name:"Sabesp",market:"BR",sector:"Saneamento"},{symbol:"RADL3",name:"RD Saúde",market:"BR",sector:"Saúde"},{symbol:"TOTS3",name:"TOTVS",market:"BR",sector:"Tecnologia"},{symbol:"EGIE3",name:"Engie Brasil",market:"BR",sector:"Energia"},{symbol:"AAPL",name:"Apple",market:"US",sector:"Tecnologia"},{symbol:"MSFT",name:"Microsoft",market:"US",sector:"Tecnologia"},{symbol:"NVDA",name:"NVIDIA",market:"US",sector:"Tecnologia"},{symbol:"AMZN",name:"Amazon",market:"US",sector:"Tecnologia"},{symbol:"GOOGL",name:"Alphabet",market:"US",sector:"Tecnologia"},{symbol:"META",name:"Meta Platforms",market:"US",sector:"Tecnologia"},{symbol:"TSLA",name:"Tesla",market:"US",sector:"Automóveis"},{symbol:"WMT",name:"Walmart",market:"US",sector:"Varejo"},{symbol:"KO",name:"Coca-Cola",market:"US",sector:"Consumo"},{symbol:"DIS",name:"Walt Disney",market:"US",sector:"Entretenimento"}];
 const usSymbols=new Set(knownAssets.filter(x=>x.market==="US").map(x=>x.symbol));
-const lessons=[["💰","Orçamento","Um orçamento ajuda a planejar o que entra, o que sai e o que pode ser guardado."],["🏦","Juros e juros compostos","Juros são o custo ou remuneração do dinheiro. Juros compostos calculam juros sobre valores acumulados."],["📊","Ações","Uma ação representa uma pequena participação em uma empresa. Seu preço pode subir ou cair."],["🧺","Diversificação","Distribuir recursos entre diferentes tipos de ativos pode reduzir a concentração de riscos."],["📉","Risco e retorno","Possíveis retornos maiores costumam vir acompanhados de incerteza e risco maiores."],["🔎","Pesquisar empresas","Conhecer o negócio, resultados e riscos é parte do processo de análise."]];
+const lessons=[
+  {
+    icon:"💰",title:"Orçamento",
+    desc:"Aprenda a organizar o dinheiro que entra, o que sai e o que pode ser guardado.",
+    explanation:"Um orçamento é um planejamento do dinheiro disponível. Ele ajuda a registrar receitas (dinheiro que entra), despesas (dinheiro que sai) e valores que podem ser reservados para objetivos futuros.",
+    example:"Exemplo: uma pessoa recebe R$ 100. Ela planeja usar R$ 40 em despesas, guardar R$ 30 para um objetivo e deixar R$ 30 disponíveis. O importante é planejar antes de gastar e acompanhar se o plano está funcionando.",
+    question:"Qual é uma das principais utilidades de um orçamento?",
+    options:["Organizar receitas e despesas","Garantir lucro em qualquer investimento","Impedir qualquer gasto"],
+    answer:0,
+    explanationCorrect:"Isso mesmo! O orçamento ajuda a entender para onde o dinheiro está indo e a planejar seu uso.",
+    explanationWrong:"A resposta correta é organizar receitas e despesas. Um orçamento ajuda no planejamento, mas não garante lucro nem elimina todos os gastos."
+  },
+  {
+    icon:"🏦",title:"Juros e juros compostos",
+    desc:"Entenda como os juros funcionam e por que o tempo pode fazer diferença.",
+    explanation:"Juros são valores cobrados pelo uso de dinheiro emprestado ou recebidos como remuneração em determinadas aplicações. Nos juros simples, o cálculo considera sempre o valor inicial. Nos juros compostos, os juros acumulados também entram nos cálculos seguintes.",
+    example:"Exemplo educativo: R$ 100 com crescimento hipotético de 10% em um período passa a R$ 110. Se o próximo período também render 10% sobre o total acumulado, o cálculo será feito sobre R$ 110, e não apenas sobre os R$ 100 iniciais. Isso é o efeito dos juros compostos.",
+    question:"Nos juros compostos, os juros de cada período são calculados sobre:",
+    options:["Somente o valor inicial","O valor acumulado, incluindo juros anteriores","Um valor escolhido aleatoriamente"],
+    answer:1,
+    explanationCorrect:"Correto! Nos juros compostos, os juros acumulados passam a fazer parte da base dos próximos cálculos.",
+    explanationWrong:"A resposta correta é o valor acumulado, incluindo juros anteriores. Por isso se diz que são juros sobre juros."
+  },
+  {
+    icon:"📊",title:"Ações",
+    desc:"Descubra o que uma ação representa e por que seu preço pode variar.",
+    explanation:"Uma ação representa uma pequena parte do capital de uma empresa. Quem possui uma ação é acionista. O preço negociado pode subir ou cair conforme as expectativas, os resultados da empresa e as condições do mercado.",
+    example:"Exemplo: ao comprar uma ação de uma empresa, você passa a ter uma pequena participação nela. Se o preço de mercado subir, o valor de negociação da ação aumenta; se cair, diminui. Não há garantia de valorização.",
+    question:"O que uma ação representa?",
+    options:["Um empréstimo garantido ao governo","Uma pequena participação em uma empresa","Um preço que nunca muda"],
+    answer:1,
+    explanationCorrect:"Isso mesmo! Uma ação representa uma pequena participação no capital de uma empresa.",
+    explanationWrong:"A resposta correta é uma pequena participação em uma empresa. O preço da ação pode variar e não tem valorização garantida."
+  },
+  {
+    icon:"🧺",title:"Diversificação",
+    desc:"Veja como distribuir recursos pode evitar concentração em um único ativo.",
+    explanation:"Diversificar significa distribuir os recursos entre diferentes ativos, empresas ou setores. A ideia é não depender do resultado de apenas um investimento. A diversificação pode reduzir a concentração de riscos, mas não elimina todos os riscos nem garante ganhos.",
+    example:"Exemplo: em vez de concentrar todo o valor simulado em uma única empresa, uma pessoa estuda empresas de setores diferentes. Se um setor passar por dificuldades, os demais podem ter comportamentos diferentes.",
+    question:"Qual é o principal objetivo da diversificação?",
+    options:["Concentrar tudo em uma empresa","Reduzir a concentração de riscos","Garantir que todos os ativos subam"],
+    answer:1,
+    explanationCorrect:"Correto! Diversificar busca evitar que todo o resultado dependa de um único ativo ou setor.",
+    explanationWrong:"A resposta correta é reduzir a concentração de riscos. Diversificar não garante ganhos e não elimina todos os riscos."
+  },
+  {
+    icon:"📉",title:"Risco e retorno",
+    desc:"Aprenda a relação entre possibilidades de ganho e incertezas.",
+    explanation:"Retorno é o resultado de um investimento, que pode ser positivo ou negativo. Risco está relacionado à incerteza sobre esse resultado. Em geral, possibilidades de retornos maiores vêm acompanhadas de riscos maiores, mas isso não significa que o retorno maior vá acontecer.",
+    example:"Exemplo: dois investimentos simulados podem ter oscilações diferentes. Um pode variar pouco; outro pode apresentar mudanças maiores. Antes de avaliar, é importante entender que ambos podem ter resultados negativos.",
+    question:"O que significa risco em um investimento?",
+    options:["A certeza de perder dinheiro","A incerteza sobre os resultados possíveis","A garantia de receber um retorno alto"],
+    answer:1,
+    explanationCorrect:"Isso mesmo! Risco está ligado à incerteza dos resultados, que podem ser positivos ou negativos.",
+    explanationWrong:"A resposta correta é a incerteza sobre os resultados possíveis. Risco não é certeza de perda nem garantia de retorno alto."
+  },
+  {
+    icon:"🔎",title:"Pesquisar empresas",
+    desc:"Conheça informações que podem ajudar a estudar uma empresa.",
+    explanation:"Pesquisar uma empresa envolve entender o que ela faz, em qual setor atua, como estão seus resultados, quais desafios enfrenta e quais riscos podem afetar seus negócios. Uma análise não prevê o futuro com certeza, mas ajuda a tomar decisões mais conscientes.",
+    example:"Exemplo: antes de estudar uma empresa, você pode pesquisar seus produtos e serviços, consultar relatórios e resultados divulgados, observar dívidas, concorrentes e notícias relevantes. Compare informações de fontes confiáveis e não decida apenas por comentários nas redes sociais.",
+    question:"Qual atitude faz parte de uma pesquisa cuidadosa sobre uma empresa?",
+    options:["Analisar atividade, resultados e riscos","Escolher apenas porque o preço subiu ontem","Acreditar em qualquer promessa de lucro"],
+    answer:0,
+    explanationCorrect:"Muito bem! Conhecer o negócio, os resultados e os riscos ajuda a formar uma visão mais completa.",
+    explanationWrong:"A resposta correta é analisar a atividade, os resultados e os riscos da empresa. Promessas de lucro e movimentos de um único dia não são análise suficiente."
+  }
+];
 const $=id=>document.getElementById(id);
 let cotacoesBanco={},assets=[...knownAssets],currentUser=null,activeRound=null,participant=null,portfolioRows=[],investmentRows=[],favoriteSymbols=new Set(JSON.parse(localStorage.getItem("cij-favorites")||"[]")),showFavorites=false,profileData=null;
 function dinheiro(v,currency="BRL"){const n=Number(v);if(v===null||v===undefined||v===""||!Number.isFinite(n))return "—";try{return n.toLocaleString("pt-BR",{style:"currency",currency});}catch{return n.toLocaleString("pt-BR");}}
@@ -96,7 +163,159 @@ function renderHistorico(){let rows=$("history-rows"),all=$("all-history-rows");
 $("history-filter").addEventListener("change",renderHistorico);
 async function carregarRanking(){let list=$("ranking-list"),msg=$("ranking-message");list.replaceChildren();if(!currentUser){msg.textContent="Entre na conta para consultar o ranking da rodada.";return;}await carregarRodadaParticipante();if(!activeRound){msg.textContent="Não há rodada ativa.";return;}msg.textContent=`Ranking da rodada: ${activeRound.name}`;try{let {data,error}=await supabaseClient.rpc("ranking_rodada",{p_rodada_id:activeRound.id});if(error)throw error;if(!data?.length){msg.textContent="A rodada está ativa, mas ainda não há participantes no ranking.";return;}data.forEach((p,i)=>{let row=document.createElement("div");row.className="rank-row";let n=document.createElement("div");n.className="rank-num";n.textContent=i===0?"🥇":i===1?"🥈":i===2?"🥉":`${i+1}º`;let name=document.createElement("div");name.className="rank-name";name.textContent=p.username||"Participante";let sub=document.createElement("div");sub.className="rank-sub";sub.textContent=`Patrimônio ${dinheiro(Number(p.patrimonio_total))} · Resultado ${dinheiro(Number(p.lucro_prejuizo))}`;name.append(sub);let ret=document.createElement("div");ret.className=Number(p.rentabilidade_percentual)<0?"loss":"profit";ret.textContent=Number(p.rentabilidade_percentual).toLocaleString("pt-BR",{maximumFractionDigits:2})+"%";row.append(n,name,ret);list.append(row);});}catch(e){msg.textContent="Falha ao carregar ranking. "+e.message;}}
 $("ranking-refresh").onclick=carregarRanking;
-function renderLessons(){let grid=$("lesson-grid");grid.replaceChildren();lessons.forEach(([icon,title,desc])=>{let c=document.createElement("article");c.className="lesson";let i=document.createElement("div");i.className="lesson-icon";i.textContent=icon;let h=document.createElement("h3");h.textContent=title;let p=document.createElement("p");p.textContent=desc;c.append(i,h,p);grid.append(c);});let done=localStorage.getItem("cij-challenge-done")==="yes";$("challenge-status").textContent=done?"Desafio marcado como concluído!":"";$("challenge-done").textContent=done?"Desmarcar conclusão":"Marcar desafio como concluído";$("challenge-done").onclick=()=>{done=!done;localStorage.setItem("cij-challenge-done",done?"yes":"no");renderLessons();};}
+function renderLessons(){
+  const grid=$("lesson-grid");
+  grid.replaceChildren();
+
+  function closeLessonModal(){
+    $("modal-root").replaceChildren();
+  }
+
+  function openLessonModal(lesson){
+    const root=$("modal-root");
+    root.replaceChildren();
+
+    const backdrop=document.createElement("div");
+    backdrop.className="modal-backdrop";
+
+    const modal=document.createElement("section");
+    modal.className="modal";
+    modal.setAttribute("role","dialog");
+    modal.setAttribute("aria-modal","true");
+    modal.setAttribute("aria-labelledby","lesson-modal-title");
+
+    const head=document.createElement("div");
+    head.className="modal-head";
+
+    const title=document.createElement("h2");
+    title.id="lesson-modal-title";
+    title.textContent=lesson.icon+" "+lesson.title;
+    title.style.margin="0";
+
+    const close=document.createElement("button");
+    close.className="close";
+    close.type="button";
+    close.textContent="×";
+    close.setAttribute("aria-label","Fechar aula");
+    close.addEventListener("click",closeLessonModal);
+    head.append(title,close);
+
+    const intro=document.createElement("p");
+    intro.textContent=lesson.explanation;
+
+    const exampleTitle=document.createElement("h3");
+    exampleTitle.textContent="Exemplo prático";
+    exampleTitle.style.marginTop="18px";
+
+    const example=document.createElement("div");
+    example.className="info-note";
+    example.textContent=lesson.example;
+
+    const quizTitle=document.createElement("h3");
+    quizTitle.textContent="Teste seus conhecimentos";
+    quizTitle.style.marginTop="20px";
+
+    const question=document.createElement("p");
+    question.textContent=lesson.question;
+    question.style.color="var(--text)";
+    question.style.fontWeight="700";
+
+    const optionsRoot=document.createElement("div");
+    optionsRoot.style.display="grid";
+    optionsRoot.style.gap="8px";
+
+    const feedback=document.createElement("div");
+    feedback.className="notice";
+    feedback.hidden=true;
+    feedback.setAttribute("role","status");
+    feedback.setAttribute("aria-live","polite");
+
+    let answered=false;
+    lesson.options.forEach((option,index)=>{
+      const choice=document.createElement("button");
+      choice.type="button";
+      choice.className="secondary";
+      choice.style.textAlign="left";
+      choice.style.width="100%";
+      choice.textContent=String.fromCharCode(65+index)+") "+option;
+      choice.addEventListener("click",()=>{
+        if(answered)return;
+        answered=true;
+        const correct=index===lesson.answer;
+        feedback.hidden=false;
+        feedback.textContent=(correct?"Resposta correta! ":"Não foi dessa vez. ")+(correct?lesson.explanationCorrect:lesson.explanationWrong);
+        feedback.style.background=correct?"#13241d":"#30291b";
+        feedback.style.borderColor=correct?"#294536":"#554529";
+        feedback.style.color=correct?"#a8e7c8":"#f0d58e";
+        Array.from(optionsRoot.children).forEach((button,i)=>{
+          button.disabled=true;
+          if(i===lesson.answer)button.style.borderColor="var(--green)";
+          if(i===index&&!correct)button.style.borderColor="var(--red)";
+        });
+      });
+      optionsRoot.append(choice);
+    });
+
+    const actions=document.createElement("div");
+    actions.className="modal-actions";
+    const finish=document.createElement("button");
+    finish.type="button";
+    finish.className="primary";
+    finish.textContent="Fechar aula";
+    finish.addEventListener("click",closeLessonModal);
+    actions.append(finish);
+
+    modal.append(head,intro,exampleTitle,example,quizTitle,question,optionsRoot,feedback,actions);
+    backdrop.append(modal);
+    backdrop.addEventListener("click",event=>{
+      if(event.target===backdrop)closeLessonModal();
+    });
+    root.append(backdrop);
+    close.focus();
+  }
+
+  lessons.forEach(lesson=>{
+    const card=document.createElement("article");
+    card.className="lesson";
+    card.tabIndex=0;
+    card.setAttribute("role","button");
+    card.setAttribute("aria-label","Abrir aula: "+lesson.title);
+    card.style.cursor="pointer";
+
+    const icon=document.createElement("div");
+    icon.className="lesson-icon";
+    icon.textContent=lesson.icon;
+
+    const title=document.createElement("h3");
+    title.textContent=lesson.title;
+
+    const desc=document.createElement("p");
+    desc.textContent=lesson.desc;
+
+    const hint=document.createElement("span");
+    hint.className="badge";
+    hint.textContent="Abrir aula e responder quiz";
+
+    card.append(icon,title,desc,hint);
+    card.addEventListener("click",()=>openLessonModal(lesson));
+    card.addEventListener("keydown",event=>{
+      if(event.key==="Enter"||event.key===" "){
+        event.preventDefault();
+        openLessonModal(lesson);
+      }
+    });
+    grid.append(card);
+  });
+
+  let done=localStorage.getItem("cij-challenge-done")==="yes";
+  $("challenge-status").textContent=done?"Desafio marcado como concluído!":"";
+  $("challenge-done").textContent=done?"Desmarcar conclusão":"Marcar desafio como concluído";
+  $("challenge-done").onclick=()=>{
+    done=!done;
+    localStorage.setItem("cij-challenge-done",done?"yes":"no");
+    renderLessons();
+  };
+}
 renderLessons();
 botaoCadastro.addEventListener("click",async()=>{let email=emailInput.value.trim(),password=senhaInput.value;if(!email||!password){mensagemConta.textContent="Preencha e-mail e senha.";return;}if(password.length<6){mensagemConta.textContent="A senha precisa ter pelo menos 6 caracteres.";return;}mensagemConta.textContent="Criando conta...";let {error}=await supabaseClient.auth.signUp({email,password});mensagemConta.textContent=error?"Erro no cadastro: "+error.message:"Cadastro enviado! Se a confirmação estiver ativa, confira seu e-mail.";});
 botaoLogin.addEventListener("click",async()=>{let email=emailInput.value.trim(),password=senhaInput.value;if(!email||!password){mensagemConta.textContent="Digite e-mail e senha.";return;}mensagemConta.textContent="Entrando...";let {error}=await supabaseClient.auth.signInWithPassword({email,password});if(error){mensagemConta.textContent="Erro ao entrar: "+error.message;return;}await atualizarSessao();});
